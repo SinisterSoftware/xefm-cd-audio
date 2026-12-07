@@ -1,0 +1,24 @@
+[extension]
+id = "cd-audio"
+version = "0.1.0"
+api_version = 1
+name = "CD Audio"
+description = "Browse and play tracks in a FLAC with an embedded cue sheet."
+min_xefm = "1.18.0"
+updates = "github:SinisterSoftware/xefm-cd-audio"
+
+[contributes.path_schemes]
+cdaudio = "cd_audio.backend:SCHEME"
+
+[contributes.actions]
+"cd_audio.open" = { entry = "cd_audio.actions:open_album", description = "Browse embedded FLAC cue sheet" }
+"cd_audio.play" = { entry = "cd_audio.actions:play", description = "Play album or track in background" }
+"cd_audio.stop" = { entry = "cd_audio.actions:stop", description = "Stop CD Audio playback" }
+
+[contributes.menus]
+"cd_audio.open" = { menus = ["file", "context"], label = "Browse FLAC tracks", when = "entry" }
+"cd_audio.play" = { menus = ["file", "context"], label = "Play CD Audio", when = "entry" }
+"cd_audio.stop" = { menus = ["file"], label = "Stop CD Audio" }
+
+[requires]
+programs = ["flac", "metaflac", "mpv"]
